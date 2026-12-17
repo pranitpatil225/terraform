@@ -8,7 +8,7 @@ resource "aws_instance" "ec2"{
         volume_type = "gp3"
     }
     tags = {
-        name = "my-server"
+        Name = "my-server"
     }
 }
 
@@ -19,6 +19,6 @@ resource "aws_instance" "ec2"{
 resource "aws_s3_bucket" "s3"{
     bucket = "pranitcloud.space"
     tags = {
-        name = "pranitcloud.space"
+        Name = "pranitcloud.space"
     }
 }
