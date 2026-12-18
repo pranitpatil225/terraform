@@ -7,7 +7,7 @@ resource "aws_lb_target_group" "tg" {
     name = "tg"
     port = 80
     protocol = "HTTP"
-    vpc_id = [data.aws_vpc.my_vpc.id]
+    vpc_id = data.aws_vpc.my_vpc.id
     health_check {
       path = "/"
     }
@@ -17,7 +17,7 @@ resource "aws_lb_target_group" "tg" {
 resource "aws_security_group" "my_sg" {
     name = "my_sg"
     description = "my_sg"
-    vpc_id = [data.aws_vpc.my_vpc.id]
+    vpc_id = data.aws_vpc.my_vpc.id
 
 
     ingress {
@@ -43,7 +43,7 @@ resource "aws_security_group" "my_sg" {
 
 
 resource "aws_lb" "alb" {
-    load_balancer_type = "ALB"
+    load_balancer_type = "application"
     internal = false
     security_groups = [aws_security_group.my_sg]
     subnets = [
@@ -65,7 +65,7 @@ resource "aws_lb_listener" "lb_listener" {
     protocol = "HTTP"
     load_balancer_arn = aws_lb.alb.arn
     default_action {
-      type = "forword"
+      type = "forward"
       target_group_arn = aws_lb_target_group.tg.arn 
     }
   
@@ -96,7 +96,7 @@ resource "aws_autoscaling_group" "ASG" {
 
     launch_template {
         id = aws_launch_template.lt.id
-        version = "$latest"
+        version = "$Latest"
       
     }
 
